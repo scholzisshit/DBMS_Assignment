@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRIPSTER // GRID DAILY_01—05</title>
+<style>
+:root{--bg:#15171a;--ink:#e9e4d4;--olive:#7d7f6b;--cream:#e8dfc4;--slate:#8a93a3;--brown:#a8764a;--blk:#0d0d0e;--blue:#1d5f9c;--lime:#39ff88;--pink:#ff3d8b;--cyan:#27e6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Courier New",ui-monospace,monospace;overflow-x:hidden;cursor:crosshair}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:49;opacity:.13;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+.grid-bg{position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(39,230,255,.07) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,61,139,.06) 1px,transparent 1px) 0 0/48px 48px;animation:pan 12s linear infinite}
+@keyframes pan{to{background-position:0 48px,48px 0}}
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;background:var(--blk);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+#gate.off{opacity:0;visibility:hidden}
+#gate h2{font-size:clamp(20px,5vw,40px);letter-spacing:.2em;margin-bottom:18px}
+.bar{height:16px;border:2px solid var(--ink);padding:2px;width:min(360px,80vw);margin:0 auto 22px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 12px);animation:load 3s steps(24) infinite}
+@keyframes load{to{width:100%}}
+.btn{font:inherit;background:#cfcfc4;color:#111;border:2px outset #fff;padding:6px 14px;cursor:pointer;letter-spacing:.06em;font-size:12px}
+.btn:active{border-style:inset}
+.btn-sm{padding:3px 8px;font-size:11px}
+.btn-lime{background:var(--lime);color:#000;border-color:#baffd6;font-weight:700}
+.btn-pink{background:var(--pink);color:#fff;border-color:#ff9ac2;font-weight:700}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 18px;background:rgba(13,13,14,.88);backdrop-filter:blur(6px);border-bottom:1px solid #333;font-size:13px}
+nav b{letter-spacing:.15em}
+.nav-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{padding:3px 8px;border:1px solid #444;font-size:11px;background:#111}
+.pill.ok{border-color:var(--lime);color:var(--lime)}
+.pill.err{border-color:var(--pink);color:var(--pink)}
+/* hero */
+.hero{position:relative;z-index:2;min-height:50vh;display:grid;align-content:center;padding:3vw 5vw;overflow:hidden}
+.glitch{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(48px,13vw,180px);line-height:.88;letter-spacing:-.02em;position:relative;color:var(--olive);text-transform:uppercase;text-shadow:3px 0 var(--pink),-3px 0 var(--cyan);animation:jit 3.2s infinite}
+.glitch span{display:block;color:var(--cream)}
+@keyframes jit{0%,92%,100%{transform:none;text-shadow:3px 0 var(--pink),-3px 0 var(--cyan)}93%{transform:translate(-8px,2px) skewX(6deg);text-shadow:-12px 0 var(--pink),12px 0 var(--cyan)}95%{transform:translate(9px,-3px);clip-path:inset(30% 0 40% 0)}97%{transform:translate(-4px,0);clip-path:none}}
+.sub{margin-top:16px;max-width:660px;font-size:14px;line-height:1.55}
+.sub em{color:var(--lime);font-style:normal}
+.cursor::after{content:"_";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats-bar{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.stat-box{background:rgba(13,13,14,.88);border:1px solid #3c4752;padding:8px 14px;min-width:140px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.stat-box small{display:block;font-size:10px;color:var(--cyan);letter-spacing:.12em}
+.stat-box strong{font-size:18px;color:var(--lime)}
+.qnav{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.qnav button{font:inherit;font-size:11px;font-weight:700;padding:5px 11px;background:#111;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer;letter-spacing:.08em}
+.qnav button:hover{background:var(--cyan);color:#000}
+#hud{position:fixed;z-index:45;width:90px;height:90px;border:2px solid #2447ff;pointer-events:none;left:0;top:0;transition:transform .08s linear;display:none}
+#hud b{position:absolute;top:-18px;left:-2px;background:#2447ff;color:#fff;font-size:11px;padding:1px 6px}
+#hud u{position:absolute;bottom:-16px;left:0;font-size:10px;color:#9db1ff;text-decoration:none;white-space:nowrap}
+.bubble{position:absolute;right:6vw;top:8vh;background:#fff;color:#000;font-family:"Courier New",monospace;font-weight:900;font-size:clamp(12px,1.8vw,18px);letter-spacing:.08em;padding:10px 14px;text-transform:uppercase;box-shadow:4px 0 #000,-4px 0 #000,0 4px #000,0 -4px #000;animation:bob 2s ease-in-out infinite;max-width:70vw}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:26px;border:8px solid transparent;border-top:10px solid #fff}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+/* tabs */
+.tabs{position:relative;z-index:2;display:flex;height:66vh;min-height:440px;max-height:560px;margin:0 3vw}
+.tab{flex:1;position:relative;min-width:0;transition:flex .6s cubic-bezier(.2,.9,.2,1);overflow:hidden;cursor:pointer;border-radius:14px 14px 0 0;box-shadow:inset -10px 0 14px rgba(0,0,0,.25)}
+.tab.on{flex:10;cursor:default}
+.tab .lab{position:absolute;top:14px;left:12px;writing-mode:vertical-rl;font-weight:700;letter-spacing:.18em;font-size:13px;cursor:pointer;z-index:3}
+.tab .in{position:absolute;left:44px;right:18px;top:18px;bottom:18px;opacity:0;transform:translateX(20px);transition:.35s .1s;overflow-y:auto;padding-right:8px}
+.tab .in::-webkit-scrollbar{width:6px}.tab .in::-webkit-scrollbar-thumb{background:rgba(0,0,0,.45)}
+.tab.on .in{opacity:1;transform:none}
+.tab h3{font-family:Impact,sans-serif;font-size:clamp(26px,3.5vw,44px);text-transform:uppercase;line-height:.95;margin-bottom:10px}
+.t1{background:var(--olive);color:#14150e}.t2{background:var(--cream);color:#1c1c1c}.t3{background:var(--slate);color:#10131a}.t4{background:var(--brown);color:#180d04}.t5{background:var(--blk);color:var(--ink);border:1px solid #444}
+.pix{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(8,12px);gap:2px;pointer-events:none;opacity:.35}
+.pix i{width:12px;height:12px;background:currentColor;opacity:.15;animation:pxl 1.6s infinite}
+@keyframes pxl{50%{opacity:.8}}
+/* functional panels inside tabs */
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:10px}
+.card{background:rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.45);padding:12px;border-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.28)}
+.t5 .card{background:#14181d;border-color:#333;box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.card h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;border-bottom:1px solid currentColor;padding-bottom:4px}
+.pbar{height:7px;background:rgba(0,0,0,.35);margin-top:4px;border:1px solid rgba(0,0,0,.5)}
+.pbar i{display:block;height:100%;background:var(--lime)}
+.pbar.over i{background:var(--pink)}
+.sql-box{background:#090b0e;color:var(--cyan);border:1px solid #2b3a44;padding:8px;font-size:11px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+table.tbl tbody tr:hover{background:rgba(255,255,255,.12)}
+.t5 table.tbl tbody tr:hover{background:rgba(39,230,255,.08)}
+.form-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.form-row input,.form-row select,.form-row textarea{font:inherit;font-size:12px;padding:5px 7px;border:1px solid #333;background:#fff;color:#111;flex:1;min-width:110px}
+.t5 input,.t5 select,.t5 textarea{background:#0b0d10;color:var(--ink);border-color:#444}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.tbl th,table.tbl td{border:1px solid rgba(0,0,0,.3);padding:5px 6px;text-align:left;vertical-align:top}
+.t5 table.tbl th,.t5 table.tbl td{border-color:#333}
+table.tbl th{background:rgba(0,0,0,.22);font-weight:700}
+.badge{display:inline-block;padding:2px 6px;font-size:10px;font-weight:700;text-transform:uppercase;background:#111;color:#fff}
+.badge.ok{background:#126b36;color:#d6ffea}
+.badge.warn{background:#8a5600;color:#fff3d1}
+.badge.bad{background:#8c1339;color:#ffd6e4}
+.chk-list{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;font-size:12px}
+.chk-list label{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.35);padding:3px 7px;cursor:pointer}
+.toast{position:fixed;bottom:18px;right:18px;z-index:120;background:#0d0d0e;color:var(--lime);border:2px solid var(--lime);padding:10px 16px;font-size:12px;display:none;max-width:360px}
+/* desk */
+.desk{position:relative;z-index:2;height:62vh;min-height:460px;margin:4vh 3vw 0;border:1px solid #2c3a44;border-radius:6px;overflow:hidden;background:#101417 linear-gradient(rgba(39,230,255,.08) 1px,transparent 1px) 0 0/24px 24px}
+.desk h4{position:absolute;left:14px;top:10px;font-size:12px;color:var(--cyan);letter-spacing:.2em}
+.win{position:absolute;touch-action:none;user-select:none;cursor:grab;box-shadow:6px 8px 0 rgba(0,0,0,.45)}
+.win:active{cursor:grabbing}
+.canvas{background:#3a3236;color:#eee;border-radius:3px;border:2px dashed #8d8479;padding:8px 12px 10px;width:min(300px,70vw);font-size:12px;font-family:Arial,sans-serif}
+.canvas .pb{height:7px;background:#222;margin-top:7px;border-radius:4px;overflow:hidden}
+.canvas .pb i{display:block;height:100%;width:0;background:#3b7be0;animation:fill 3s linear infinite}
+@keyframes fill{to{width:100%}}
+.bsod{background:var(--blue);color:#d8ecff;padding:14px;width:min(340px,80vw);font-size:12px;line-height:1.5;border:2px dashed #7fb2e5}
+.bsod .cur{display:inline-block;width:8px;height:13px;background:#d8ecff;animation:blink 1s steps(2) infinite;vertical-align:middle}
+.c404{background:#efe6cf;color:#222;width:210px;text-align:center;padding:22px 10px 18px;border:2px dashed #aaa;font-family:Georgia,serif}
+.c404 big{font-size:52px;font-style:italic;display:block;text-shadow:3px 0 rgba(255,50,80,.7),-2px 0 rgba(40,90,255,.5);animation:jit 2.4s infinite}
+.c404 small{font-size:12px;font-style:italic}
+.w98{background:#c0c0b8;color:#000;width:min(310px,76vw);border:2px outset #fff;font-family:Arial,sans-serif;font-size:13px}
+.w98 .ti{background:linear-gradient(90deg,#0a2a8c,#a5c6ee);color:#fff;padding:3px 6px;font-weight:700;display:flex;justify-content:space-between}
+.w98 .bd{padding:12px;text-align:center}
+.w98 .pb{height:16px;border:2px inset #fff;margin:10px 0;background:#fff;padding:1px}
+.w98 .pb i{display:block;height:100%;width:30%;background:repeating-linear-gradient(90deg,#0a2a8c 0 8px,transparent 8px 10px);transition:width .3s}
+.w98 button{font:inherit;padding:3px 12px;background:#c0c0b8;border:2px outset #fff;cursor:pointer;margin:0 4px}
+.w98 button:active{border-style:inset}
+.fold{width:95px;text-align:center;font:12px Arial,sans-serif;color:#fff}
+.fold div{width:56px;height:42px;margin:0 auto 4px;background:#f5c542;border:2px solid #7a5a00;border-radius:3px 8px 3px 3px;position:relative}
+.fold div::before{content:"";position:absolute;top:-8px;left:-2px;width:24px;height:8px;background:#f5c542;border:2px solid #7a5a00;border-bottom:0;border-radius:3px 3px 0 0}
+.note{background:#1a1f10;color:var(--lime);padding:10px 14px;border:1px solid var(--lime);font-size:12px;width:min(310px,76vw)}
+/* ticker + foot */
+.tick{position:relative;z-index:2;margin-top:6vh;background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:.15em;padding:8px 0;transform:rotate(-1.2deg)}
+.tick div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:30px 5vw 50px;font-size:12px;color:#9a9a8a}
+.dot{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:60;background:var(--cyan);mix-blend-mode:screen;animation:fade .7s forwards}
+@keyframes fade{to{opacity:0;transform:scale(3)}}
+@media(max-width:780px){.tabs{flex-direction:column;height:auto}.tab{flex:none;height:56px}.tab.on{flex:none;height:540px}.tab .lab{writing-mode:horizontal-tb;top:10px}.tab .in{left:14px;top:40px}.desk{height:820px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div>
+    <h2>TRIPSTER_DB.EXE</h2>
+    <div class="bar"><i></i></div>
+    <p style="margin-bottom:18px;font-size:13px">friends' trip planner &amp; expense splitter // backed by live MySQL 3NF</p>
+    <button class="btn" id="enter">[ INITIALIZE_SYSTEM ]</button>
+  </div>
+</div>
+
+<div class="grid-bg"></div>
+<div id="hud"><b>DBMS</b><u id="co">#00FFFF</u></div>
+<div class="toast" id="toast"></div>
+
+<nav>
+  <b>TRIPSTER // GRID_DAILY</b>
+  <div class="nav-r">
+    <span class="pill" id="db-pill">DB: CHECKING...</span>
+    <span class="pill">ACTIVE TRIP:
+      <select id="active-trip-select" style="background:#000;color:var(--lime);border:0;font:inherit">
+        <option value="">Loading...</option>
+      </select>
+    </span>
+    <span id="clk">00:00:00</span>
+    <button class="btn btn-sm" id="mute">SND: ON</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="bubble" id="bub">no cap this schema is 3NF</div>
+  <h1 class="glitch">Tripster<span>_DBMS</span>01—05</h1>
+  <p class="sub cursor"><em>file_01//</em> 9-table MySQL relational database: multi-destination trips, friend invitations, itineraries, hotel &amp; transport bookings, ACID expense splitting &amp; settlements. click any tab below to operate live.</p>
+  <div class="stats-bar" id="hero-stats">
+    <div class="stat-box"><small>FRIENDS</small><strong id="st-users">--</strong></div>
+    <div class="stat-box"><small>TRIPS</small><strong id="st-trips">--</strong></div>
+    <div class="stat-box"><small>TOTAL SPENT</small><strong id="st-spent">--</strong></div>
+    <div class="stat-box"><small>PENDING DUES</small><strong id="st-pending">--</strong></div>
+  </div>
+  <div class="qnav">
+    <button data-jump="0">[01 TRIPS]</button>
+    <button data-jump="1">[02 FRIENDS &amp; ER DIAGRAM]</button>
+    <button data-jump="2">[03 ITINERARY &amp; BOOKINGS]</button>
+    <button data-jump="3">[04 EXPENSES &amp; SPLITS]</button>
+    <button data-jump="4">[05 SQL REPORTS]</button>
+  </div>
+</header>
+
+<section class="tabs" id="tabs">
+  <!-- TAB 1: TRIPS -->
+  <div class="tab t1 on" data-tab="0">
+    <span class="lab">01 // TRIPS &amp; SEARCH</span>
+    <div class="in">
+      <h3>01. Trips Planner</h3>
+      <div class="form-row">
+        <input type="text" id="trip-search" placeholder="Search trips by name, notes, organizer...">
+        <select id="trip-filter">
+          <option value="">All Statuses</option>
+          <option value="Planned">Planned</option>
+          <option value="Ongoing">Ongoing</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <button class="btn" id="btn-search-trips">Search / Filter</button>
+      </div>
+      <div class="panel-grid">
+        <div class="card">
+          <h4>Create New Trip</h4>
+          <form id="form-trip">
+            <div class="form-row"><input required id="t-name" placeholder="Trip Name (e.g. Spiti Valley)"></div>
+            <div class="form-row"><input id="t-desc" placeholder="Short description"></div>
+            <div class="form-row">
+              <input required type="date" id="t-start" title="Start Date">
+              <input required type="date" id="t-end" title="End Date">
+            </div>
+            <div class="form-row">
+              <input required type="number" step="0.01" id="t-budget" placeholder="Budget (INR)">
+              <select required id="t-creator"></select>
+            </div>
+            <button class="btn btn-lime" type="submit">+ Create Trip</button>
+          </form>
+        </div>
+        <div class="card" style="grid-column:span 2">
+          <h4>All Trips (Click "Open" to load into Tabs 02–04)</h4>
+          <div style="overflow-x:auto">
+            <table class="tbl" id="tbl-trips">
+              <thead><tr><th>ID</th><th>Trip</th><th>Dates</th><th>Organizer</th><th>Members</th><th>Budget / Spent</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pix"></div>
+  </div>
+
+  <!-- TAB 2: MEMBERS, DESTINATIONS & REVIEWS -->
+  <div class="tab t2" data-tab="1">
+    <span class="lab">02 // FRIENDS &amp; ROUTES</span>
+    <div class="in">
+      <h3>02. Members, Destinations &amp; Reviews</h3>
+      <div class="panel-grid">
+        <div class="card">
+          <h4>Add Friend (User)</h4>
+          <form id="form-user">
+            <div class="form-row"><input required id="u-name" placeholder="Full Name"></div>
+            <div class="form-row"><input required type="email" id="u-email" placeholder="Email"></div>
+            <div class="form-row"><input required id="u-phone" placeholder="Phone"></div>
+            <div class="form-row"><input id="u-upi" placeholder="UPI ID (optional)"></div>
+            <button class="btn btn-lime" type="submit">+ Add User</button>
+          </form>
+          <h4 style="margin-top:12px">Add New City to Catalog</h4>
+          <form id="form-new-dest" class="form-row">
+            <input required id="nd-city" placeholder="City">
+            <input required id="nd-state" placeholder="State / Country">
+            <select required id="nd-cat">
+              <option value="Beach">Beach</option><option value="Hill Station">Hill Station</option>
+              <option value="Heritage">Heritage</option><option value="Adventure">Adventure</option>
+              <option value="City">City</option><option value="Wildlife">Wildlife</option>
+            </select>
+            <button class="btn" type="submit">+ Add City</button>
+          </form>
+          <h4 style="margin-top:12px">Link Destination to Active Trip</h4>
+          <form id="form-trip-dest">
+            <div class="form-row"><select required id="td-dest"></select></div>
+            <div class="form-row">
+              <input required type="date" id="td-arr">
+              <input required type="date" id="td-dep">
+              <input required type="number" min="1" value="1" id="td-order" style="max-width:70px" title="Visit Order">
+            </div>
+            <div class="form-row"><input id="td-notes" placeholder="Notes"></div>
+            <button class="btn" type="submit">+ Link Destination</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Trip Destinations (<span class="active-trip-label">--</span>)</h4>
+          <table class="tbl" id="tbl-dests">
+            <thead><tr><th>#</th><th>City</th><th>Arrival</th><th>Departure</th><th>Notes</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <h4 style="margin-top:12px">Invite Member to Active Trip</h4>
+          <form id="form-invite" class="form-row">
+            <select required id="inv-user"></select>
+            <select id="inv-role"><option value="Member">Member</option><option value="Organizer">Organizer</option></select>
+            <button class="btn" type="submit">Send Invite</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Trip Members, Invitations &amp; Reviews</h4>
+          <table class="tbl" id="tbl-members">
+            <thead><tr><th>Friend</th><th>Role</th><th>Invite</th><th>Review</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <h4 style="margin-top:12px">Submit Trip Review</h4>
+          <form id="form-review" class="form-row">
+            <select required id="rev-member"></select>
+            <select required id="rev-rating">
+              <option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option>
+            </select>
+            <input id="rev-comment" placeholder="Review comment">
+            <button class="btn" type="submit">Save Review</button>
+          </form>
+        </div>
+        <div class="card" style="grid-column:1 / -1">
+          <h4>ER Diagram (MySQL Workbench — 9 Tables in 3NF) <small style="font-weight:400">(click image to open full size)</small></h4>
+          <img src="/docs/tripster_er_diagram.png" alt="Tripster ER Diagram" onclick="window.open('/docs/tripster_er_diagram.png','_blank')" style="display:block;width:100%;max-height:360px;object-fit:contain;background:#fff;border:2px solid #111;cursor:zoom-in">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ITINERARY & BOOKINGS -->
+  <div class="tab t3" data-tab="2">
+    <span class="lab">03 // ITINERARY &amp; BOOKINGS</span>
+    <div class="in">
+      <h3>03. Itinerary &amp; Bookings (<span class="active-trip-label">--</span>)</h3>
+      <div class="panel-grid">
+        <div class="card">
+          <h4>Add Itinerary Activity</h4>
+          <form id="form-activity">
+            <div class="form-row"><input required id="act-title" placeholder="Activity Title"></div>
+            <div class="form-row"><select required id="act-dest"></select></div>
+            <div class="form-row">
+              <input required type="date" id="act-date">
+              <input type="time" id="act-time">
+              <input type="number" step="0.01" id="act-cost" placeholder="Est. Cost">
+            </div>
+            <button class="btn btn-lime" type="submit">+ Add Activity</button>
+          </form>
+          <table class="tbl" id="tbl-activities">
+            <thead><tr><th>Date</th><th>City</th><th>Activity</th><th>Cost</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>Add Hotel / Transport Booking</h4>
+          <form id="form-booking">
+            <div class="form-row">
+              <select required id="bk-type"><option value="Accommodation">Accommodation</option><option value="Transport">Transport</option></select>
+              <select required id="bk-user"></select>
+            </div>
+            <div class="form-row">
+              <input required id="bk-provider" placeholder="Hotel / Airline / Bus Provider">
+              <input id="bk-ref" placeholder="Ref Code">
+            </div>
+            <div class="form-row">
+              <input required type="datetime-local" id="bk-in" title="Check-in / Depart">
+              <input required type="datetime-local" id="bk-out" title="Check-out / Arrive">
+            </div>
+            <div class="form-row"><input required type="number" step="0.01" id="bk-cost" placeholder="Total Cost (INR)"></div>
+            <button class="btn btn-lime" type="submit">+ Add Booking</button>
+          </form>
+          <table class="tbl" id="tbl-bookings">
+            <thead><tr><th>Type</th><th>Provider</th><th>Booked By</th><th>Cost</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="pix"></div>
+  </div>
+
+  <!-- TAB 4: SHARED EXPENSES & SPLITS -->
+  <div class="tab t4" data-tab="3">
+    <span class="lab">04 // EXPENSES &amp; SPLITS</span>
+    <div class="in">
+      <h3>04. Shared Expenses &amp; Settlements (<span class="active-trip-label">--</span>)</h3>
+      <div class="panel-grid">
+        <div class="card">
+          <h4>Add Shared Expense (ACID Transaction)</h4>
+          <form id="form-expense">
+            <div class="form-row"><input required id="ex-title" placeholder="Expense Title (e.g. Beach Dinner)"></div>
+            <div class="form-row">
+              <select required id="ex-cat">
+                <option value="Food">Food</option>
+                <option value="Accommodation">Accommodation</option>
+                <option value="Transport">Transport</option>
+                <option value="Activities">Activities</option>
+                <option value="Misc">Misc</option>
+              </select>
+              <input required type="number" step="0.01" min="1" id="ex-amount" placeholder="Amount (INR)">
+            </div>
+            <div class="form-row">
+              <select required id="ex-payer"></select>
+              <input required type="date" id="ex-date">
+            </div>
+            <div style="font-size:11px;font-weight:700;margin-top:4px">Split evenly among:</div>
+            <div class="chk-list" id="ex-split-users"></div>
+            <button class="btn btn-lime" type="submit">+ Record &amp; Split Expense</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Trip Expenses Log</h4>
+          <table class="tbl" id="tbl-expenses">
+            <thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Paid By</th><th>Amount</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>Individual Splits &amp; Pending Balances</h4>
+          <table class="tbl" id="tbl-splits">
+            <thead><tr><th>Expense</th><th>Member Owes</th><th>Paid To</th><th>Due</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: REPORTS & SQL TELEMETRY -->
+  <div class="tab t5" data-tab="4">
+    <span class="lab">05 // REPORTS &amp; BALANCES</span>
+    <div class="in">
+      <h3>05. Live SQL Reports &amp; Balance Sheet</h3>
+      <button class="btn btn-lime" id="btn-refresh-reports">↻ Refresh Live SQL Reports</button>
+      <div class="panel-grid">
+        <div class="card">
+          <h4>Active Trip: Paid vs. Share vs. Pending</h4>
+          <table class="tbl" id="tbl-trip-balances">
+            <thead><tr><th>Member</th><th>Total Paid</th><th>Fair Share</th><th>Pending Due</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>Global Pending Dues (All Trips)</h4>
+          <table class="tbl" id="tbl-global-pending">
+            <thead><tr><th>Friend</th><th>UPI ID</th><th>Total Owed</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>Expenditure by Category</h4>
+          <table class="tbl" id="tbl-cat-report">
+            <thead><tr><th>Category</th><th>Count</th><th>Total Spent</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h4>Recent Trip Reviews</h4>
+          <table class="tbl" id="tbl-reviews">
+            <thead><tr><th>Trip</th><th>Friend</th><th>Rating</th><th>Comment</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card" style="grid-column:1 / -1">
+          <h4>Live SQL Query Showcase (Click to Execute on MySQL)</h4>
+          <div class="form-row">
+            <button class="btn btn-sm preset-btn" data-key="budget">Budget vs. Actual (LEFT JOIN)</button>
+            <button class="btn btn-sm preset-btn" data-key="owes">Who Owes Whom (4-Table JOIN)</button>
+            <button class="btn btn-sm preset-btn" data-key="above_avg">Above-Avg Expenses (Subquery)</button>
+            <button class="btn btn-sm preset-btn" data-key="multi_trip">Multi-Trip Friends (GROUP BY + HAVING)</button>
+          </div>
+          <div class="sql-box" id="preset-sql">-- Click a preset query above to run live against tripster_db</div>
+          <div style="overflow-x:auto"><table class="tbl" id="tbl-preset"><thead></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </div>
+    <div class="pix"></div>
+  </div>
+</section>
+
+<section class="desk" id="desk">
+  <h4>// DESKTOP_OF_CHAOS — DRAG ANYTHING (LIVE DB TELEMETRY)</h4>
+  <div class="win canvas" style="left:4%;top:54px"><b>Syncing MySQL 3NF Tables…</b><div class="pb"><i></i></div></div>
+  <div class="win canvas" style="left:8%;top:116px"><b>Verifying Foreign Keys…</b><div class="pb"><i style="animation-delay:-.9s"></i></div><div style="margin-top:6px;opacity:.7" id="del">9 tables normalized</div></div>
+  <div class="win note" id="live-note" style="right:5%;top:50px">&gt; TRIPSTER_DB: READY<br>&gt; ACTIVE TRIP: --<br>&gt; PENDING DUES: --</div>
+  <div class="win note" id="sql-log" style="left:36%;top:50px;color:var(--cyan);border-color:var(--cyan)">&gt; SQL_ACTIVITY.LOG<br>&gt; awaiting queries...</div>
+  <div class="win bsod" style="left:7%;top:200px">Collecting data for expense dump …<br>Initializing ACID transaction …<br><br>*** OK: 0x0000003NF (normalization verified)<br>*** FOREIGN_KEY_CHECKS = 1<br><br>MySQL Status:<br>(tripster_db) <span class="cur"></span></div>
+  <div class="win c404" style="left:38%;top:220px"><big>3NF</big><small>No redundant data found</small></div>
+  <div class="win w98" id="ld" style="right:6%;top:180px"><div class="ti"><span>Tripster_Sync.exe</span><span>x</span></div><div class="bd">Refreshing live MySQL pool…<div class="pb"><i id="ldb"></i></div><button id="done">Sync DB</button><button id="cancel">Cancel</button><div id="ldm" style="margin-top:10px;font-size:12px;min-height:16px"></div></div></div>
+  <div class="win fold" style="left:6%;top:370px"><div></div>01_schema.sql</div>
+  <div class="win fold" style="left:18%;top:385px"><div></div>02_seed.sql</div>
+  <div class="win fold" style="right:16%;top:365px"><div></div>03_queries.sql</div>
+</section>
+
+<div class="tick"><div id="tk"></div></div>
+
+<footer><span>TRIPSTER × GRID DAILY // DBMS PROJECT</span><span>9 TABLES · 3NF · ACID TRANSACTIONS</span><span>HTML · CSS · JS · NODE · EXPRESS · MYSQL</span></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},on=true,ac=null;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return ac}
+function beep(f,d,t,v,sl){if(!on)return;var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type=t||'square';o.frequency.value=f;if(sl)o.frequency.exponentialRampToValueAtTime(sl,a.currentTime+d);g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
+function noise(d,v){if(!on)return;var a=ctx();if(!a)return;var n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(var i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);var s=a.createBufferSource(),g=a.createGain();g.gain.value=v||.06;s.buffer=b;s.connect(g).connect(a.destination);s.start()}
+function boot(){[330,440,660,880].forEach(function(f,i){setTimeout(function(){beep(f,.22,'triangle',.06)},i*110)})}
+function click(){beep(1200,.04,'square',.035)}
+function err(){beep(220,.25,'sawtooth',.06,90);noise(.2,.05)}
+
+$('#enter').onclick=function(){ctx();if(ac&&ac.state==='suspended')ac.resume();boot();$('#gate').classList.add('off');hum()};
+var humNode=null;
+function hum(){var a=ctx();if(!a||humNode)return;var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=55;g.gain.value=.01;o.connect(g).connect(a.destination);o.start();humNode=g}
+$('#mute').onclick=function(){on=!on;this.textContent='SND: '+(on?'ON':'OFF');if(humNode)humNode.gain.value=on?.01:0;click()};
+setInterval(function(){$('#clk').textContent=new Date().toTimeString().slice(0,8)},1000);
+
+var hud=$('#hud'),co=$('#co');
+addEventListener('pointermove',function(e){
+ hud.style.display='block';hud.style.transform='translate('+(e.clientX-45)+'px,'+(e.clientY-45)+'px)';
+ co.textContent='#'+((e.clientX*7+e.clientY*13)%16777215).toString(16).padStart(6,'0').toUpperCase();
+});
+
+var L=['no cap this schema is 3NF','who paid for the hostel??','ACID transaction committed','404 redundancy not found','settle your Goa dues bro','foreign keys locked in'],bi=0;
+setInterval(function(){bi=(bi+1)%L.length;$('#bub').textContent=L[bi]},3200);
+
+var tabs=document.querySelectorAll('.tab');
+tabs.forEach(function(t,i){
+ var p=t.querySelector('.pix');if(p){for(var k=0;k<32;k++){var c=document.createElement('i');c.style.animationDelay=(Math.random()*1.6)+'s';p.appendChild(c)}}
+ t.querySelector('.lab').addEventListener('click',function(){
+  tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');beep(340+i*90,.09,'triangle',.04);
+ });
+});
+
+var z=10;
+document.querySelectorAll('.win').forEach(function(w){
+ w.addEventListener('pointerdown',function(e){
+  if(e.target.tagName==='BUTTON')return;
+  w.style.zIndex=++z;w.setPointerCapture(e.pointerId);click();
+  var r=w.getBoundingClientRect(),pr=w.parentNode.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+  function mv(ev){w.style.right='auto';w.style.left=Math.max(0,Math.min(pr.width-r.width,ev.clientX-pr.left-dx))+'px';w.style.top=Math.max(0,Math.min(pr.height-r.height,ev.clientY-pr.top-dy))+'px'}
+  function up(){w.removeEventListener('pointermove',mv);w.removeEventListener('pointerup',up)}
+  w.addEventListener('pointermove',mv);w.addEventListener('pointerup',up);
+ });
+});
+
+var pct=30,ldb=$('#ldb'),ldm=$('#ldm'),M=['nice try.','cancel failed successfully.','transaction still intact.','3NF cannot be cancelled.'];
+setInterval(function(){pct=pct>=100?15:pct+Math.random()*7;ldb.style.width=pct+'%'},550);
+$('#cancel').onclick=function(){err();ldm.textContent=M[Math.floor(Math.random()*M.length)];pct=5};
+$('#done').onclick=function(){click();ldm.textContent='Syncing all tables from MySQL...';initAll()};
+
+var T='TRIPSTER DBMS /// 9 TABLES IN 3NF /// LIVE MYSQL CONNECTION /// EXPENSE SPLITTER /// MULTI-DESTINATION TRIPS /// ACID TRANSACTIONS /// ';
+$('#tk').textContent=T+T+T;
+
+// ================== LIVE TRIPSTER API INTEGRATION ==================
+var state = { users: [], destinations: [], trips: [], activeTripId: null, details: null };
+
+function toast(msg, isErr) {
+  var el = $('#toast');
+  el.textContent = msg;
+  el.style.borderColor = isErr ? 'var(--pink)' : 'var(--lime)';
+  el.style.color = isErr ? 'var(--pink)' : 'var(--lime)';
+  el.style.display = 'block';
+  setTimeout(function(){ el.style.display = 'none'; }, 3200);
+}
+
+var sqlLogLines = [];
+function logSql(method, url) {
+  sqlLogLines.unshift('&gt; ' + new Date().toTimeString().slice(0,8) + ' ' + method + ' ' + url);
+  if (sqlLogLines.length > 4) sqlLogLines.pop();
+  var el = $('#sql-log');
+  if (el) el.innerHTML = '&gt; SQL_ACTIVITY.LOG<br>' + sqlLogLines.join('<br>');
+}
+
+async function api(url, opts) {
+  var method = (opts && opts.method) || 'GET';
+  logSql(method, url.split('?')[0]);
+  var res = await fetch(url, Object.assign({ headers: {'Content-Type':'application/json'} }, opts || {}));
+  var data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+function money(v) { return '₹' + Number(v || 0).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function badgeClass(s) {
+  if (['Completed','Accepted','Confirmed','Settled','Done'].indexOf(s) >= 0) return 'ok';
+  if (['Planned','Ongoing','Pending','Partial'].indexOf(s) >= 0) return 'warn';
+  return 'bad';
+}
+
+async function checkHealth() {
+  var p = $('#db-pill');
+  try {
+    var h = await api('/api/health');
+    p.textContent = 'DB: ' + h.db + ' (' + h.version + ')';
+    p.className = 'pill ok';
+  } catch (e) {
+    p.textContent = 'DB: OFFLINE';
+    p.className = 'pill err';
+  }
+}
+
+async function loadUsersAndDests() {
+  state.users = await api('/api/users');
+  state.destinations = await api('/api/destinations');
+  var uOpts = state.users.map(function(u){ return '<option value="'+u.user_id+'">'+u.full_name+'</option>'; }).join('');
+  $('#t-creator').innerHTML = uOpts;
+  $('#inv-user').innerHTML = uOpts;
+  $('#bk-user').innerHTML = uOpts;
+  $('#td-dest').innerHTML = state.destinations.map(function(d){ return '<option value="'+d.destination_id+'">'+d.city+' ('+d.category+')</option>'; }).join('');
+}
+
+async function loadTrips() {
+  var q = encodeURIComponent($('#trip-search').value || '');
+  var st = encodeURIComponent($('#trip-filter').value || '');
+  state.trips = await api('/api/trips?search=' + q + '&status=' + st);
+
+  var sel = $('#active-trip-select');
+  sel.innerHTML = state.trips.map(function(t){
+    return '<option value="'+t.trip_id+'">#'+t.trip_id+' '+t.trip_name+'</option>';
+  }).join('');
+  if (!state.activeTripId && state.trips.length) state.activeTripId = state.trips[0].trip_id;
+  if (state.activeTripId) sel.value = state.activeTripId;
+
+  var tb = $('#tbl-trips tbody');
+  tb.innerHTML = state.trips.map(function(t){
+    var b = Number(t.estimated_budget || 0), sp = Number(t.total_spent || 0);
+    var pctUsed = b > 0 ? Math.min(100, Math.round((sp / b) * 100)) : 0;
+    var over = sp > b && b > 0;
+    return '<tr>' +
+      '<td>#'+t.trip_id+'</td>' +
+      '<td><b>'+t.trip_name+'</b><br><small>'+(t.description||'')+'</small></td>' +
+      '<td>'+t.start_date+'<br>→ '+t.end_date+'</td>' +
+      '<td>'+t.organizer_name+'</td>' +
+      '<td>'+t.member_count+'</td>' +
+      '<td>'+money(b)+'<br><small>Spent: '+money(sp)+' ('+pctUsed+'%)</small><div class="pbar '+(over?'over':'')+'"><i style="width:'+pctUsed+'%"></i></div></td>' +
+      '<td><select class="trip-st" data-id="'+t.trip_id+'" style="font-size:11px">' +
+        ['Planned','Ongoing','Completed','Cancelled'].map(function(s){ return '<option '+(t.trip_status===s?'selected':'')+'>'+s+'</option>'; }).join('') +
+      '</select></td>' +
+      '<td><button class="btn btn-sm btn-lime open-trip" data-id="'+t.trip_id+'">Open</button> ' +
+      '<button class="btn btn-sm btn-pink del-trip" data-id="'+t.trip_id+'">Del</button></td>' +
+    '</tr>';
+  }).join('');
+
+  tb.querySelectorAll('.open-trip').forEach(function(b){
+    b.onclick = function(){ state.activeTripId = Number(b.dataset.id); $('#active-trip-select').value = state.activeTripId; loadActiveTripDetails(); tabs[1].querySelector('.lab').click(); toast('Loaded Trip #' + state.activeTripId); };
+  });
+  tb.querySelectorAll('.trip-st').forEach(function(s){
+    s.onchange = async function(){ await api('/api/trips/'+s.dataset.id+'/status',{method:'PATCH',body:JSON.stringify({trip_status:s.value})}); toast('Trip status updated'); loadTrips(); loadReports(); };
+  });
+  tb.querySelectorAll('.del-trip').forEach(function(b){
+    b.onclick = async function(){ if(!confirm('Delete trip #'+b.dataset.id+'?'))return; await api('/api/trips/'+b.dataset.id,{method:'DELETE'}); if(state.activeTripId==b.dataset.id) state.activeTripId=null; toast('Trip deleted'); await loadTrips(); await loadActiveTripDetails(); await loadReports(); };
+  });
+}
+
+async function loadActiveTripDetails() {
+  if (!state.activeTripId) return;
+  var d = await api('/api/trips/' + state.activeTripId + '/details');
+  state.details = d;
+  document.querySelectorAll('.active-trip-label').forEach(function(el){ el.textContent = d.trip.trip_name; });
+
+  // Destinations table
+  $('#tbl-dests tbody').innerHTML = d.destinations.map(function(x){
+    return '<tr><td>'+x.visit_order+'</td><td>'+x.city+'</td><td>'+x.arrival_date+'</td><td>'+x.departure_date+'</td><td>'+(x.notes||'')+'</td>' +
+      '<td><button class="btn btn-sm btn-pink del-td" data-id="'+x.trip_dest_id+'">x</button></td></tr>';
+  }).join('');
+  $('#tbl-dests').querySelectorAll('.del-td').forEach(function(b){
+    b.onclick = async function(){ await api('/api/trip-destinations/'+b.dataset.id,{method:'DELETE'}); toast('Destination removed'); loadActiveTripDetails(); };
+  });
+
+  // Activity destination dropdown
+  $('#act-dest').innerHTML = (d.destinations.length ? d.destinations : state.destinations).map(function(x){
+    return '<option value="'+x.destination_id+'">'+x.city+'</option>';
+  }).join('');
+
+  // Members table + review/expense dropdowns
+  $('#tbl-members tbody').innerHTML = d.members.map(function(m){
+    var act = m.invitation_status === 'Pending'
+      ? '<button class="btn btn-sm btn-lime inv-res" data-id="'+m.member_id+'" data-st="Accepted">Accept</button> <button class="btn btn-sm btn-pink inv-res" data-id="'+m.member_id+'" data-st="Declined">Decline</button>'
+      : '-';
+    var rev = m.review_rating ? (m.review_rating + '★ ' + (m.review_comment||'')) : '—';
+    return '<tr><td>'+m.full_name+'</td><td>'+m.role+'</td><td><span class="badge '+badgeClass(m.invitation_status)+'">'+m.invitation_status+'</span></td><td>'+rev+'</td><td>'+act+'</td></tr>';
+  }).join('');
+  $('#tbl-members').querySelectorAll('.inv-res').forEach(function(b){
+    b.onclick = async function(){ await api('/api/members/'+b.dataset.id+'/respond',{method:'PATCH',body:JSON.stringify({invitation_status:b.dataset.st})}); toast('Invitation '+b.dataset.st); loadActiveTripDetails(); loadTrips(); };
+  });
+
+  var accMembers = d.members.filter(function(m){ return m.invitation_status === 'Accepted'; });
+  $('#rev-member').innerHTML = accMembers.map(function(m){ return '<option value="'+m.member_id+'">'+m.full_name+'</option>'; }).join('');
+  $('#ex-payer').innerHTML = accMembers.map(function(m){ return '<option value="'+m.user_id+'">Paid by: '+m.full_name+'</option>'; }).join('');
+  $('#ex-split-users').innerHTML = accMembers.map(function(m){
+    return '<label><input type="checkbox" value="'+m.user_id+'" checked> '+m.full_name+'</label>';
+  }).join('');
+
+  // Activities table
+  $('#tbl-activities tbody').innerHTML = d.activities.map(function(a){
+    return '<tr><td>'+a.activity_date+' '+(a.start_time||'')+'</td><td>'+a.city+'</td><td>'+a.activity_title+'</td><td>'+money(a.estimated_cost)+'</td>' +
+      '<td><select class="act-st" data-id="'+a.activity_id+'" style="font-size:11px">' +
+      ['Planned','Done','Skipped'].map(function(s){ return '<option '+(a.status===s?'selected':'')+'>'+s+'</option>'; }).join('') +
+      '</select></td><td><button class="btn btn-sm btn-pink del-act" data-id="'+a.activity_id+'">x</button></td></tr>';
+  }).join('');
+  $('#tbl-activities').querySelectorAll('.act-st').forEach(function(s){
+    s.onchange = async function(){ await api('/api/activities/'+s.dataset.id+'/status',{method:'PATCH',body:JSON.stringify({status:s.value})}); toast('Activity updated'); };
+  });
+  $('#tbl-activities').querySelectorAll('.del-act').forEach(function(b){
+    b.onclick = async function(){ await api('/api/activities/'+b.dataset.id,{method:'DELETE'}); toast('Activity deleted'); loadActiveTripDetails(); };
+  });
+
+  // Bookings table
+  $('#tbl-bookings tbody').innerHTML = d.bookings.map(function(b){
+    return '<tr><td>'+b.booking_type+'</td><td><b>'+b.provider_name+'</b><br><small>'+(b.reference_code||'')+'</small></td><td>'+b.booked_by_name+'</td><td>'+money(b.total_cost)+'</td>' +
+      '<td><span class="badge '+badgeClass(b.booking_status)+'">'+b.booking_status+'</span></td>' +
+      '<td><button class="btn btn-sm btn-pink del-bk" data-id="'+b.booking_id+'">x</button></td></tr>';
+  }).join('');
+  $('#tbl-bookings').querySelectorAll('.del-bk').forEach(function(b){
+    b.onclick = async function(){ await api('/api/bookings/'+b.dataset.id,{method:'DELETE'}); toast('Booking deleted'); loadActiveTripDetails(); };
+  });
+
+  // Expenses table
+  $('#tbl-expenses tbody').innerHTML = d.expenses.map(function(e){
+    return '<tr><td>'+e.expense_date+'</td><td>'+e.title+'</td><td>'+e.category+'</td><td>'+e.paid_by_name+'</td><td><b>'+money(e.amount)+'</b></td></tr>';
+  }).join('');
+
+  // Splits table
+  $('#tbl-splits tbody').innerHTML = d.splits.map(function(s){
+    var btn = s.settlement_status !== 'Settled' ? '<button class="btn btn-sm btn-lime settle-btn" data-id="'+s.split_id+'">Settle</button>' : '✓';
+    return '<tr><td>'+s.expense_title+'</td><td>'+s.member_name+'</td><td>'+s.paid_by_name+'</td><td>'+money(s.balance_due)+'</td>' +
+      '<td><span class="badge '+badgeClass(s.settlement_status)+'">'+s.settlement_status+'</span></td><td>'+btn+'</td></tr>';
+  }).join('');
+  $('#tbl-splits').querySelectorAll('.settle-btn').forEach(function(b){
+    b.onclick = async function(){ await api('/api/splits/'+b.dataset.id+'/settle',{method:'PATCH'}); toast('Split settled!'); await loadActiveTripDetails(); await loadReports(); };
+  });
+
+  // Trip Balance Sheet (Tab 5)
+  $('#tbl-trip-balances tbody').innerHTML = d.balances.map(function(b){
+    return '<tr><td>'+b.full_name+'</td><td>'+money(b.total_paid)+'</td><td>'+money(b.total_share)+'</td><td><b>'+money(b.pending_to_pay)+'</b></td></tr>';
+  }).join('');
+}
+
+async function loadReports() {
+  var r = await api('/api/reports/overview');
+  $('#st-users').textContent = r.stats.total_users;
+  $('#st-trips').textContent = r.stats.total_trips;
+  $('#st-spent').textContent = money(r.stats.total_expenditure);
+  $('#st-pending').textContent = money(r.stats.total_pending);
+  $('#live-note').innerHTML = '&gt; TRIPSTER_DB: LIVE<br>&gt; TOTAL SPENT: ' + money(r.stats.total_expenditure) + '<br>&gt; PENDING DUES: ' + money(r.stats.total_pending);
+
+  $('#tbl-global-pending tbody').innerHTML = r.pendingBalances.map(function(p){
+    return '<tr><td>'+p.full_name+'</td><td>'+(p.upi_id||'-')+'</td><td><b>'+money(p.total_owed)+'</b></td></tr>';
+  }).join('') || '<tr><td colspan="3">All balances settled!</td></tr>';
+
+  $('#tbl-cat-report tbody').innerHTML = r.categoryBreakdown.map(function(c){
+    return '<tr><td>'+c.category+'</td><td>'+c.count+'</td><td>'+money(c.total)+'</td></tr>';
+  }).join('');
+
+  $('#tbl-reviews tbody').innerHTML = r.reviews.map(function(rv){
+    return '<tr><td>'+rv.trip_name+'</td><td>'+rv.full_name+'</td><td>'+rv.review_rating+'★</td><td>'+(rv.review_comment||'')+'</td></tr>';
+  }).join('');
+}
+
+// Form Handlers
+$('#btn-search-trips').onclick = function(){ click(); loadTrips(); };
+$('#active-trip-select').onchange = function(){ state.activeTripId = Number(this.value); loadActiveTripDetails(); };
+$('#btn-refresh-reports').onclick = function(){ click(); loadReports(); loadActiveTripDetails(); toast('Reports refreshed'); };
+
+document.querySelectorAll('[data-jump]').forEach(function(b){
+  b.onclick = function(){
+    var idx = Number(b.dataset.jump);
+    tabs.forEach(function(x){ x.classList.remove('on'); });
+    tabs[idx].classList.add('on');
+    tabs[idx].scrollIntoView({ behavior:'smooth', block:'nearest' });
+    beep(360 + idx * 80, .08, 'triangle', .04);
+  };
+});
+
+document.querySelectorAll('.preset-btn').forEach(function(b){
+  b.onclick = async function(){
+    try {
+      click();
+      var res = await api('/api/reports/preset/' + b.dataset.key);
+      $('#preset-sql').textContent = res.sql;
+      var tbl = $('#tbl-preset');
+      if (!res.rows.length) { tbl.querySelector('thead').innerHTML=''; tbl.querySelector('tbody').innerHTML='<tr><td>No rows returned</td></tr>'; return; }
+      var cols = Object.keys(res.rows[0]);
+      tbl.querySelector('thead').innerHTML = '<tr>' + cols.map(function(c){ return '<th>'+c+'</th>'; }).join('') + '</tr>';
+      tbl.querySelector('tbody').innerHTML = res.rows.map(function(r){
+        return '<tr>' + cols.map(function(c){ return '<td>'+(r[c]===null?'—':r[c])+'</td>'; }).join('') + '</tr>';
+      }).join('');
+      toast('Executed live SQL query (' + res.rows.length + ' rows)');
+    } catch (err) { toast(err.message, true); }
+  };
+});
+
+$('#form-new-dest').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/destinations', { method:'POST', body:JSON.stringify({
+      city:$('#nd-city').value, state_or_country:$('#nd-state').value, category:$('#nd-cat').value
+    })});
+    e.target.reset(); toast('City added to catalog!'); await loadUsersAndDests();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-trip').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    var res = await api('/api/trips', { method:'POST', body:JSON.stringify({
+      trip_name:$('#t-name').value, description:$('#t-desc').value,
+      start_date:$('#t-start').value, end_date:$('#t-end').value,
+      estimated_budget:$('#t-budget').value, created_by:$('#t-creator').value
+    })});
+    e.target.reset(); state.activeTripId = res.trip_id;
+    toast('Trip created!'); await loadTrips(); await loadActiveTripDetails(); await loadReports();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-user').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/users', { method:'POST', body:JSON.stringify({
+      full_name:$('#u-name').value, email:$('#u-email').value, phone:$('#u-phone').value, upi_id:$('#u-upi').value
+    })});
+    e.target.reset(); toast('Friend added!'); await loadUsersAndDests(); await loadReports();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-trip-dest').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/trip-destinations', { method:'POST', body:JSON.stringify({
+      trip_id:state.activeTripId, destination_id:$('#td-dest').value,
+      arrival_date:$('#td-arr').value, departure_date:$('#td-dep').value,
+      visit_order:$('#td-order').value, notes:$('#td-notes').value
+    })});
+    e.target.reset(); toast('Destination linked!'); loadActiveTripDetails();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-invite').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/members/invite', { method:'POST', body:JSON.stringify({
+      trip_id:state.activeTripId, user_id:$('#inv-user').value, role:$('#inv-role').value
+    })});
+    toast('Invitation sent!'); loadActiveTripDetails();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-review').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/members/'+$('#rev-member').value+'/review', { method:'PATCH', body:JSON.stringify({
+      review_rating:$('#rev-rating').value, review_comment:$('#rev-comment').value
+    })});
+    e.target.reset(); toast('Review saved!'); loadActiveTripDetails(); loadReports();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-activity').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/activities', { method:'POST', body:JSON.stringify({
+      trip_id:state.activeTripId, destination_id:$('#act-dest').value,
+      activity_title:$('#act-title').value, activity_date:$('#act-date').value,
+      start_time:$('#act-time').value, estimated_cost:$('#act-cost').value
+    })});
+    e.target.reset(); toast('Activity added!'); loadActiveTripDetails();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-booking').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    await api('/api/bookings', { method:'POST', body:JSON.stringify({
+      trip_id:state.activeTripId, booked_by:$('#bk-user').value,
+      booking_type:$('#bk-type').value, provider_name:$('#bk-provider').value,
+      reference_code:$('#bk-ref').value, check_in_or_depart:$('#bk-in').value,
+      check_out_or_arrive:$('#bk-out').value, total_cost:$('#bk-cost').value
+    })});
+    e.target.reset(); toast('Booking added!'); loadActiveTripDetails();
+  } catch (err) { toast(err.message, true); }
+};
+
+$('#form-expense').onsubmit = async function(e){
+  e.preventDefault();
+  try {
+    var ids = Array.from(document.querySelectorAll('#ex-split-users input:checked')).map(function(c){ return Number(c.value); });
+    await api('/api/expenses', { method:'POST', body:JSON.stringify({
+      trip_id:state.activeTripId, paid_by:$('#ex-payer').value,
+      title:$('#ex-title').value, category:$('#ex-cat').value,
+      amount:$('#ex-amount').value, expense_date:$('#ex-date').value,
+      split_user_ids:ids
+    })});
+    e.target.reset(); toast('Expense split & committed (ACID)!');
+    await loadTrips(); await loadActiveTripDetails(); await loadReports();
+  } catch (err) { toast(err.message, true); }
+};
+
+async function initAll() {
+  await checkHealth();
+  await loadUsersAndDests();
+  await loadTrips();
+  await loadActiveTripDetails();
+  await loadReports();
+}
+initAll();
+})();
+</script>
+</body>
+</html>
